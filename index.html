@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Invoice History Manager - track and print invoices">
+    <title>Invoice Manager | Invoice History Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar"><a class="brand" href="#dashboard">Invoice Manager</a>
+            <p class="nav-label">WORKSPACE</p>
+            <nav aria-label="Main navigation"><a href="#dashboard" data-view="dashboard" class="active">▦
+                    Dashboard</a><a href="#create" data-view="create">＋ Create Invoice</a><a href="#history"
+                    data-view="history">▤ Invoice History</a><a href="#customers" data-view="customers">♙ Customers</a>
+            </nav>
+        </aside>
+        <main class="main">
+            <header class="topbar"><button id="menuBtn" class="icon-btn" aria-label="Toggle menu">☰</button>
+                <div>
+                    <p class="eyebrow">WORKSPACE / <span id="crumb">DASHBOARD</span></p>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="top-actions">
+                    <button class="btn primary" id="quickCreate">+ New Invoice</button>
+                </div>
+            </header>
+            <div id="toast" class="toast" role="status" aria-live="polite"></div>
+            <section id="dashboard" class="view active">
+                <div class="hero">
+                    <div><span class="hero-tag">YOUR BUSINESS AT A GLANCE</span>
+                        <h2>Manage invoices, effortlessly.</h2>
+                        <p>Create professional invoices, track payments, and keep every record organized.</p><button
+                            class="btn light" id="heroCreate">Create an invoice →</button>
+                    </div>
+                </div>
+                <div class="stats" id="stats"></div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Recent invoices</h2>
+                            <p>Latest billing activity</p>
+                        </div><button class="btn outline" id="allInvoices">View all →</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Invoice</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <section id="create" class="view">
+                <div class="panel form-panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2 id="formTitle">Create a new invoice</h2>
+                            <p>Fill in the details below. All fields marked * are required.</p>
+                        </div><button class="btn outline" id="cancelEdit">Cancel</button>
+                    </div>
+                    <form id="invoiceForm">
+                        <div class="form-grid"><label>Customer name *<input id="customerName" required maxlength="80"
+                                    placeholder="e.g. Rahul Sharma"></label><label>Customer email *<input
+                                    id="customerEmail" type="email" required
+                                    placeholder="customer@example.com"></label><label>Invoice date *<input
+                                    id="invoiceDate" type="date" required></label><label>Due date *<input id="dueDate"
+                                    type="date" required></label><label>Country <select id="country">
+                                    <option value="India">India</option>
+                                </select><small id="countryNote">Loading country list…</small></label><label>Currency
+                                <select id="currency">
+                                    <option value="INR">INR (₹)</option>
+                                    <option value="USD">USD ($)</option>
+                                    <option value="EUR">EUR (€)</option>
+                                    <option value="GBP">GBP (£)</option>
+                                </select></label></div>
+                        <h3 class="subheading">Line items</h3>
+                        <div class="table-wrap">
+                            <table class="items-table">
+                                <thead>
+                                    <tr>
+                                        <th>Description *</th>
+                                        <th>Quantity *</th>
+                                        <th>Unit price *</th>
+                                        <th>Total</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="itemRows"></tbody>
+                            </table>
+                        </div><button type="button" class="btn outline" id="addItem">+ Add item</button>
+                        <div class="form-bottom"><label class="notes-label">Notes (optional)<textarea id="notes"
+                                    rows="3" maxlength="500"
+                                    placeholder="Payment terms or additional information"></textarea></label>
+                            <div class="total-box"><span>Subtotal</span><strong id="subtotal">₹0.00</strong><span>Tax
+                                    (%)</span><input id="taxRate" type="number" min="0" max="100" step="0.01"
+                                    value="0"><span>Grand total</span><strong id="grandTotal">₹0.00</strong></div>
+                        </div>
+                        <div class="form-actions"><button type="reset" class="btn outline">Reset</button><button
+                                type="submit" class="btn primary" id="saveInvoice">Save Invoice</button></div>
+                    </form>
+                </div>
+            </section>
+            <section id="history" class="view">
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Invoice history</h2>
+                            <p>Search, filter, manage, and print invoices.</p>
+                        </div><button id="exportCsv" class="btn outline">↓ Export CSV</button>
+                    </div>
+                    <div class="filters"><input id="searchInput" placeholder="Search invoice ID, name or email…"
+                            aria-label="Search invoices"><select id="statusFilter" aria-label="Filter status">
+                            <option value="all">All statuses</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Overdue">Overdue</option>
+                        </select><select id="sortSelect" aria-label="Sort invoices">
+                            <option value="newest">Newest first</option>
+                            <option value="oldest">Oldest first</option>
+                            <option value="high">Highest amount</option>
+                            <option value="low">Lowest amount</option>
+                        </select></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Invoice</th>
+                                    <th>Customer</th>
+                                    <th>Due date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyRows"></tbody>
+                        </table>
+                    </div>
+                    <p id="historyCount" class="table-footer"></p>
+                </div>
+            </section>
+            <section id="customers" class="view">
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Customers</h2>
+                            <p>Automatically collected from your invoices.</p>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Email</th>
+                                    <th>Invoices</th>
+                                    <th>Total billed</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customerRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <dialog id="invoiceDialog">
+        <div class="dialog-head">
+            <h2>Invoice preview</h2><button class="icon-btn" id="closeDialog" aria-label="Close preview">✕</button>
+        </div>
+        <div id="previewContent"></div>
+        <div class="dialog-actions"><button class="btn outline" id="closePreview">Close</button><button
+                class="btn primary" id="printInvoice">Print / Save PDF</button></div>
+    </dialog>
+    <script src="storage.js"></script>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
