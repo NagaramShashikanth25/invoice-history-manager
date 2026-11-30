@@ -23,10 +23,10 @@ Small businesses and freelancers need a simple way to create, store, find and tr
 ```
 invoice-history-manager/
 ├── index.html
-├── css/style.css
-├── js/storage.js
-├── js/api.js
-├── js/app.js
+├── style.css
+├── storage.js
+├── api.js
+├── app.js
 └── README.md
 ```
 
