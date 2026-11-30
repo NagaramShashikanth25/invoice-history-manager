@@ -99,6 +99,13 @@ a {
   align-items: center;
   gap: 12px;
 }
+.pill {
+  padding: 8px 11px;
+  border-radius: 5px;
+  background: #e7f4e9;
+  color: #28743b;
+  font-size: 12px;
+}
 .btn {
   display: inline-block;
   padding: 10px 15px;
@@ -166,6 +173,13 @@ a {
   max-width: 480px;
   line-height: 1.5;
   color: #444;
+}
+.hero-art {
+  font-size: 75px;
+  color: #7898c4;
+}
+.hero-art span {
+  font-size: 28px;
 }
 .stats {
   display: grid;
@@ -496,6 +510,9 @@ dialog::backdrop {
   .top-actions {
     margin-left: auto;
   }
+  .hero-art {
+    display: none;
+  }
   .form-grid {
     grid-template-columns: 1fr;
   }
@@ -521,6 +538,9 @@ dialog::backdrop {
   }
   .stat .value {
     font-size: 18px;
+  }
+  .top-actions .pill {
+    display: none;
   }
   .panel {
     padding: 13px;
